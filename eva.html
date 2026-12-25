@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Mystery Box per Eva Gaia Farina</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,system-ui,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#2b0a3a,#7b1a4a,#b71c1c);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;color:#1a1a1a;width:100%;max-width:460px;border-radius:28px;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+h1{font-size:24px;margin:0 0 8px;line-height:1.2}
+.sub{color:#666;font-size:14px;line-height:1.5;margin:0 0 16px}
+.letter{background:#fff0f5;border:2px dashed #d81b60;border-radius:18px;padding:16px;text-align:left;font-size:15px;line-height:1.65;margin-bottom:18px}
+.letter b{color:#b71c1c}
+.progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar{height:100%;background:#d81b60;width:20%;transition:.4s}
+.q{font-size:20px;font-weight:800;margin-bottom:14px;line-height:1.35}
+.emoji-big{font-size:40px;display:block;margin-bottom:6px}
+button.opt{display:block;width:100%;padding:15px;margin:9px 0;border:2px solid #eee;background:#f9f9f9;border-radius:16px;font-size:16px;cursor:pointer;line-height:1.3}
+button.opt:active{transform:scale(.98);background:#ffe0ec;border-color:#d81b60}
+.btn{border:0;padding:14px 20px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 4px}
+.btn-red{background:#d32f2f;color:#fff}
+.btn-green{background:#25D366;color:#fff}
+.btn-pink{background:#d81b60;color:#fff}
+.small{font-size:12px;color:#888;margin-top:12px;line-height:1.4}
+.foglietto{background:#f7f7e8;border:2px solid #c9b458;border-radius:6px;padding:20px;text-align:left;font-size:16px;line-height:1.7;box-shadow:0 4px 12px rgba(0,0,0,.1);margin:16px 0}
+.foglietto b{color:#2e7d32}
+.premio{background:#fff3cd;border:2px dashed #e6a800;border-radius:18px;padding:18px;margin:16px 0;display:none}
+.premio b{font-size:46px;color:#1a7a2e;display:block}
+.mystery{font-size:78px;cursor:pointer;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.music{position:fixed;top:12px;right:12px;background:#fff;color:#111;border:0;border-radius:99px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:99}
+.hidden{display:none}
+.big{font-size:56px;margin:6px 0}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" onclick="toggleMusic()">🔊 Musica 🎄</button>
+<div class="card">
+
+<!-- INTRO -->
+<div id="intro">
+<div style="font-size:64px">🎁💖✨</div>
+<h1>MISTERY BOX<br>per Eva Gaia Farina</h1>
+<p class="sub">Da aprire solo se sei Eva Gaia. Gli altri, via! 😜</p>
+<div class="letter">
+Cara <b>Eva</b>, mia unica adorata nipote: tu sei unica non perch&eacute; la sola nipote che abbia, ma perch&eacute; sei <b>inimitabile e irripetibile</b>. ❤️<br><br>
+Voglio augurarti Buon Natale con un regalino misterioso, sperando ti faccia riflettere e magari guadagnare un mattoncino per costruire pian piano qualcuno dei tuoi sogni. 🧱✨<br><br>
+Con amore e grande affetto,<br><b>lo zio Massimo</b> 🎅
+</div>
+<button class="btn btn-red" onclick="startGame()">🎮 Inizia il gioco →</button>
+<p class="small">Ci sono 3 domande. Rispondi con il cuore.<br>Poi c'&egrave; una sorpresa... 🌸</p>
+</div>
+
+<!-- GIOCO -->
+<div id="game" class="hidden">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<span class="emoji-big" id="qEmoji">❤️</span>
+<div class="q" id="question"></div>
+<div id="options"></div>
+<p id="feedback" style="min-height:26px;color:#1a7a2e;font-weight:700;font-size:16px"></p>
+</div>
+
+<!-- FOGLIETTO -->
+<div id="fogliettoStep" class="hidden">
+<div style="font-size:52px">🎁✨</div>
+<h1>Bene, puoi riscattare il tuo premio</h1>
+<p class="sub">Chiedi allo zio il regalino misterioso.<br>Prima di aprirlo, leggi ad alta voce. 📖</p>
+<div class="foglietto">
+🌱 <b>Un foglio bianco pronto ad accogliere un ricordo, una riflessione, una promessa.</b><br><br>
+Tracce di passato, presente, futuro. Lo vedrai fiorire...<br><br>
+<b>Bagnami, seminami, annaffia. Dopo sette giorni vedrai i primi germogli.</b> 🌸🌿
+</div>
+<button class="btn btn-pink" onclick="showPausa()">Ho letto ad alta voce →</button>
+<p class="small">Leggilo ad alta voce, con calma.</p>
+</div>
+
+<!-- PAUSA -->
+<div id="pausaStep" class="hidden">
+<div style="font-size:58px">🤫💖</div>
+<h1>Pausa...</h1>
+<p class="sub" style="font-size:16px;line-height:1.6">Ora leggi a bassa voce il foglietto.<br><br><b>Coincide?</b><br>Quello che hai letto... ti dice qualcosa? ✨</p>
+<button class="btn btn-red" onclick="showPromessa()">S&igrave;, coincide... →</button>
+</div>
+
+<!-- PROMESSA -->
+<div id="promessaStep" class="hidden">
+<div style="font-size:58px">🤞❤️</div>
+<h1>Lo farai?</h1>
+<p class="sub" style="font-size:17px;line-height:1.6">Promesso?<br>Se lo farai davvero, c'&egrave; un'altra sorpresa per te...</p>
+<button class="btn btn-green" onclick="showFinal()">🙏 S&igrave;, promesso! →</button>
+<button class="btn" style="background:#eee" onclick="showFinal()">😊 Ci prover&ograve;!</button>
+</div>
+
+<!-- FINALE -->
+<div id="result" class="hidden">
+<div class="big">🎉🎅🎄</div>
+<h1>Benissimo, Eva!</h1>
+<p class="sub">Hai promesso con il cuore.<br>Ora tocca la Mystery Box!</p>
+<div class="mystery" id="box" onclick="openBox()">📦</div>
+<p style="font-size:13px;color:#888">Tocca la scatola per aprirla</p>
+<div class="premio" id="premioBox">
+<span>HAI VINTO LA MISTERY BOX</span>
+<b>100€</b>
+<span>Un mattoncino per i tuoi sogni 🧱✨<br>Lo zio Massimo te lo dar&agrave; a Natale!</span>
+</div>
+<div id="afterBox" class="hidden">
+<a id="waLink" class="btn btn-green" href="#" target="_blank" style="display:inline-block;text-decoration:none">📩 Mandalo allo Zio Massimo su WhatsApp</a>
+<p class="small">Fai uno screenshot e mandalo allo zio! 📸</p>
+</div>
+</div>
+
+</div>
+<script>
+document.getElementById('waLink').href='https://wa.me/39XXXXXXXXXX?text='+encodeURIComponent('Zio Massimo! Ho aperto la Mystery Box! Ho letto il foglietto, prometto! E ho vinto 100€ 🎁🎄 Grazie! Ti voglio tantissimo bene! - Eva Gaia');
+let audioCtx=null,musicOn=false,musicTimer=null;
+function note(f,d,delay,type='sine'){const t=audioCtx.currentTime+delay;const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.01,t+d);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+d);}
+function playJingle(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();const mel=[659,659,659,659,659,659,659,784,523,587,659,659,659,659,659,659,659,659,784,523,587,659];mel.forEach((f,i)=>note(f,0.22,i*0.22,'triangle'));}
+function playTaDaa(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();[523,659,784,1046].forEach((f,i)=>note(f,0.35,i*0.15,'sine'));setTimeout(()=>[784,1046,1318].forEach((f,i)=>note(f,0.4,i*0.12,'sine')),600);}
+function playPop(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();note(880,0.15,0,'sine');note(1320,0.2,0.08,'sine');}
+function playChime(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();[1318,1568,2093].forEach((f,i)=>note(f,0.5,i*0.18,'sine'));}
+function toggleMusic(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(musicOn){clearInterval(musicTimer);musicOn=false;document.getElementById('musicBtn').textContent='🔇 Musica 🎄';}else{musicOn=true;document.getElementById('musicBtn').textContent='🔊 Musica ON 🎄';playJingle();musicTimer=setInterval(playJingle,5500);}}
+const domande=[
+{emoji:"❤️",q:"Quanto vuoi bene allo zio?",opts:["🥰 Tanto","😍 Molto","💖 Tantissimo"],msg:["Tanto &egrave; gi&agrave; tantissimo! ❤️","Molto? Io di pi&ugrave;! 😍","TANTISSIMO! Lo sapevo! 💖"]},
+{emoji:"🎹",q:"Ti piacerebbe un domani riprendere a suonare il pianoforte?",opts:["🤔 Non saprei","❤️ S&igrave;, non l'ho mai dimenticato","🥺 Mi piacerebbe ma non credo"],msg:["Non saprei... ma il pianoforte ti aspetta 🎹","Non l'hai mai dimenticato, si vede! ❤️🎹","Mai dire mai, Eva! Lo zio ci crede 🌟"]},
+{emoji:"🎄🎁",q:"Per Natale cosa avresti gradito?",opts:["🎁 Un regalo qualunque","💶 Vanno bene dei soldini","😇 Va bene anche niente"],msg:["Un regalo qualunque... ma questo &egrave; speciale! 🎁","Soldini in arrivo... 💶","Che cuore grande! Ma lo zio vuole comunque darti qualcosa ❤️"]}
+];
+let step=0;
+function startGame(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');playPop();mostra();}
+function mostra(){document.getElementById('bar').style.width=((step+1)/domande.length*100)+'%';document.getElementById('qEmoji').textContent=domande[step].emoji;document.getElementById('question').textContent=domande[step].q;document.getElementById('feedback').innerHTML='';const box=document.getElementById('options');box.innerHTML='';domande[step].opts.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{playPop();document.getElementById('feedback').innerHTML=domande[step].msg[i];setTimeout(()=>{step++;if(step>=domande.length){document.getElementById('game').classList.add('hidden');document.getElementById('fogliettoStep').classList.remove('hidden');playChime();}else mostra();},2000);};box.appendChild(b);});}
+function showPausa(){playPop();document.getElementById('fogliettoStep').classList.add('hidden');document.getElementById('pausaStep').classList.remove('hidden');}
+function showPromessa(){playPop();document.getElementById('pausaStep').classList.add('hidden');document.getElementById('promessaStep').classList.remove('hidden');}
+function showFinal(){playTaDaa();document.getElementById('promessaStep').classList.add('hidden');document.getElementById('result').classList.remove('hidden');}
+function openBox(){const b=document.getElementById('box');b.textContent='🎁✨';b.style.animation='none';document.getElementById('premioBox').style.display='block';document.getElementById('afterBox').classList.remove('hidden');playTaDaa();for(let k=0;k<45;k++){const e=document.createElement('div');e.textContent=['🎉','⭐','❄️','🎄','💰','💖','🌸'][k%7];e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-20px';e.style.fontSize='24px';e.style.zIndex=999;document.body.appendChild(e);let y=-20;const f=setInterval(()=>{y+=5;e.style.top=y+'px';if(y>window.innerHeight){clearInterval(f);e.remove();}},28);}}
+</script>
+</body>
+</html>
