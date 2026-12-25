@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Mystery Box per Charon</title>
+<style>
+  *{box-sizing:border-box;font-family:-apple-system,system-ui,sans-serif}
+  body{margin:0;background:linear-gradient(180deg,#0b3d91,#0093dd);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .card{background:#fff;color:#1a1a1a;width:100%;max-width:440px;border-radius:28px;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  h1{font-size:24px;margin:0 0 6px;line-height:1.2}
+  .sub{color:#666;font-size:14px;line-height:1.5;margin:0 0 16px}
+  .letter{background:#fff0f5;border:2px dashed #d81b60;border-radius:18px;padding:16px;text-align:left;font-size:15px;line-height:1.6;margin-bottom:18px}
+  .letter b{color:#b71c1c}
+  .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar{height:100%;background:#d81b60;width:20%;transition:.4s}
+  .q{font-size:19px;font-weight:800;margin-bottom:14px;line-height:1.35}
+  .emoji-big{font-size:38px;display:block;margin-bottom:6px}
+  button.opt{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid #eee;background:#f9f9f9;border-radius:16px;font-size:16px;cursor:pointer}
+  button.opt:active{transform:scale(.98);background:#ffe0ec;border-color:#d81b60}
+  #result{display:none}
+  .big{font-size:56px;margin:6px 0}
+  .mystery{font-size:72px;cursor:pointer;animation:bounce 1s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .premio{background:#fff3cd;border:2px dashed #e6a800;border-radius:18px;padding:18px;margin:16px 0;display:none}
+  .premio b{font-size:32px;color:#1a7a2e;display:block;line-height:1.2;margin:8px 0}
+  .btn{border:0;padding:13px 18px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 4px}
+  .btn-red{background:#d32f2f;color:#fff}
+  .btn-green{background:#25D366;color:#fff}
+  .small{font-size:12px;color:#888;margin-top:12px;line-height:1.4}
+  .music{position:fixed;top:12px;right:12px;background:#fff;color:#111;border:0;border-radius:99px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" onclick="toggleMusic()">🔊 Musica 🎄</button>
+<div class="card">
+  <div id="intro">
+    <div style="font-size:64px">🎁🇨🇺🇮🇹✨</div>
+    <h1>MISTERY BOX<br>per Charon</h1>
+    <p class="sub">Da aprire solo se sei Charon. Gli altri, via! 😜</p>
+    <div class="letter">
+      Cara <b>Charon</b>, la mia cara cognata da Cuba a Italia: sei arrivata da lontano e hai portato con te sole, allegria e tanto cuore. ❤️<br><br>
+      Voglio augurarti Buon Natale con un regalino misterioso... ma stavolta non sono soldini, è qualcosa di molto più buono! 😏<br><br>
+      Con amore e grande affetto,<br><b>Massimo</b> 🎅
+    </div>
+    <button class="btn btn-red" onclick="startGame()">🎮 Inizia il gioco →</button>
+    <p class="small">Ci sono 5 domande. Rispondi con il cuore.<br>Alla fine, tocca la Mystery Box.</p>
+  </div>
+  <div id="game" style="display:none">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <span class="emoji-big" id="qEmoji">❤️</span>
+    <div class="q" id="question"></div>
+    <div id="options"></div>
+    <p id="feedback" style="min-height:22px;color:#1a7a2e;font-weight:700"></p>
+  </div>
+  <div id="result">
+    <div class="big">🎉🎅🎄</div>
+    <h1>Brava Charon!</h1>
+    <p class="sub">Hai risposto a tutto con il cuore.<br>Ora tocca la Mystery Box!</p>
+    <div class="mystery" id="box" onclick="openBox()">📦</div>
+    <p style="font-size:13px;color:#888">Tocca la scatola per aprirla</p>
+    <div class="premio" id="premioBox">
+      <span>HAI VINTO...</span>
+      <b>UN SALAME FELINO! 🐱🍖</b>
+      <span>Massimo promette solennemente di affettarlo tutto per te! 🔪😂<br>Buon Natale, Charon!</span>
+    </div>
+    <div id="afterBox" style="display:none">
+      <a id="waLink" class="btn btn-green" href="#" target="_blank" style="display:inline-block;text-decoration:none">📩 Mandalo a Massimo su WhatsApp</a>
+      <p class="small">Fai uno screenshot e mandalo a Massimo! 📸</p>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById('waLink').href = 'https://wa.me/39XXXXXXXXXX?text=' + encodeURIComponent('Massimo! Ho aperto la Mystery Box! Ho vinto un SALAME FELINO! 🐱🍖 Prometti solennemente di affettarlo? 😂 Grazie! - Charon');
+  let audioCtx = null, musicOn = false, musicTimer = null;
+  function note(freq, dur, delay, type='sine'){
+    const t = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.01, t+dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
+  }
+  function playJingle(){
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const mel = [659,659,659,659,659,659,659,784,523,587,659,659,659,659,659,659,659,659,784,523,587,659];
+    mel.forEach((f,i)=> note(f, 0.22, i*0.22, 'triangle'));
+  }
+  function playTaDaa(){
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    [523,659,784,1046].forEach((f,i)=> note(f, 0.35, i*0.15, 'sine'));
+    setTimeout(()=> [784,1046,1318].forEach((f,i)=> note(f, 0.4, i*0.12, 'sine')), 600);
+  }
+  function playPop(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); note(880,0.15,0,'sine'); note(1320,0.2,0.08,'sine'); }
+  function toggleMusic(){
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(musicOn){ clearInterval(musicTimer); musicOn=false; document.getElementById('musicBtn').textContent='🔇 Musica 🎄'; }
+    else { musicOn=true; document.getElementById('musicBtn').textContent='🔊 Musica ON 🎄'; playJingle(); musicTimer=setInterval(playJingle, 5500); }
+  }
+  const domande = [
+    { emoji:"🇮🇹❤️", q:"Quanto ami l'Italia?", opts:["😊 Un po'", "😍 Tanto", "💖 Tantissimo, è casa mia!"], msg:["Un po'? Dai, un po' di più! 😄","Tanto! E l'Italia ama te! 🇮🇹","TANTISSIMO! Casa tua! ❤️"] },
+    { emoji:"🇨🇺😢", q:"Quanto ti manca Cuba?", opts:["🥹 Tantissimo, ogni giorno", "🏖️ Mi manca il mare e la mia gente", "😊 Un po', ma sto bene qui"], msg:["Si sente... ti mando un abbraccio forte! 🫂","Il mare di Cuba è unico! 🏖️","Brava, sei forte! E Cuba è sempre nel tuo cuore 🇨🇺"] },
+    { emoji:"🍝🍖", q:"Cosa ti piace di più dell'Italia?", opts:["🍝 Il cibo!", "🏛️ Le città e la storia", "❤️ La famiglia e le persone"], msg:["Il cibo italiano è imbattibile! 🍝","Roma, Milano... che bellezza! 🏛️","Che cuore grande! ❤️"] },
+    { emoji:"🎄🎅", q:"Come vuoi passare questo Natale?", opts:["🎄 Con la famiglia in Italia", "🇨🇺 Con un pensiero a Cuba", "🥳 Con tutti insieme, Italia + Cuba!"], msg:["Natale in famiglia, il migliore! 🎄","Cuba sempre con te! 🇨🇺","Italia + Cuba insieme, perfetto! 🥳"] },
+    { emoji:"🔪🐱", q:"Se vinci un salame felino, cosa deve fare Massimo?", opts:["🔪 Affettarlo subito!", "😂 Promettere solennemente di affettarlo!", "🍷 Affettarlo e brindare insieme!"], msg:["Subito! Non si aspetta! 🔪","PROMESSO SOLENNEMENTE! 😂","Affettato e brindisi! Perfetto! 🍷"] }
+  ];
+  let step = 0;
+  function startGame(){
+    document.getElementById('intro').style.display='none';
+    document.getElementById('game').style.display='block';
+    playPop();
+    mostra();
+  }
+  function mostra(){
+    document.getElementById('bar').style.width = ((step+1)/domande.length*100)+'%';
+    document.getElementById('qEmoji').textContent = domande[step].emoji;
+    document.getElementById('question').textContent = domande[step].q;
+    document.getElementById('feedback').innerHTML = '';
+    const box = document.getElementById('options');
+    box.innerHTML='';
+    domande[step].opts.forEach((t,i)=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.textContent=t;
+      b.onclick=()=>{
+        playPop();
+        document.getElementById('feedback').innerHTML = domande[step].msg[i];
+        setTimeout(()=>{
+          step++;
+          if(step>=domande.length){
+            document.getElementById('game').style.display='none';
+            document.getElementById('result').style.display='block';
+            playTaDaa();
+          } else mostra();
+        }, 900);
+      };
+      box.appendChild(b);
+    });
+  }
+  function openBox(){
+    const b=document.getElementById('box');
+    b.textContent='🎁✨'; b.style.animation='none';
+    document.getElementById('premioBox').style.display='block';
+    document.getElementById('afterBox').style.display='block';
+    playTaDaa();
+    for(let k=0;k<40;k++){ const e=document.createElement('div'); e.textContent=['🎉','⭐','❄️','🎄','🐱','🍖'][k%6]; e.style.position='fixed'; e.style.left=Math.random()*100+'vw'; e.style.top='-20px'; e.style.fontSize='24px'; e.style.zIndex=999; document.body.appendChild(e); let y=-20; const f=setInterval(()=>{ y+=5; e.style.top=y+'px'; if(y>window.innerHeight){ clearInterval(f); e.remove(); } },28); }
+  }
+</script>
+</body>
+</html>
