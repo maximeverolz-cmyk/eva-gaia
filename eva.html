@@ -122,7 +122,7 @@ function playChime(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webki
 function toggleMusic(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(musicOn){clearInterval(musicTimer);musicOn=false;document.getElementById('musicBtn').textContent='🔇 Musica 🎄';}else{musicOn=true;document.getElementById('musicBtn').textContent='🔊 Musica ON 🎄';playJingle();musicTimer=setInterval(playJingle,5500);}}
 const domande=[
 {emoji:"❤️",q:"Quanto vuoi bene allo zio?",opts:["🥰 Tanto","😍 Molto","💖 Tantissimo"],msg:["Tanto &egrave; gi&agrave; tantissimo! ❤️","Molto? Io di pi&ugrave;! 😍","TANTISSIMO! Lo sapevo! 💖"]},
-{emoji:"🎹",q:"Ti piacerebbe un domani riprendere a suonare il pianoforte?",opts:["🤔 Non saprei","❤️ S&igrave;, non l'ho mai dimenticato","🥺 Mi piacerebbe ma non credo"],msg:["Non saprei... ma il pianoforte ti aspetta 🎹","Non l'hai mai dimenticato, si vede! ❤️🎹","Mai dire mai, Eva! Lo zio ci crede 🌟"]},
+{emoji:"🎹",q:"Ti piacerebbe un domani riprendere a suonare il pianoforte?",opts:["🤔 Non saprei","❤️ sì;, non l'ho mai dimenticato","🥺 Mi piacerebbe ma non credo"],msg:["Non saprei... ma il pianoforte ti aspetta 🎹","Non l'hai mai dimenticato, si vede! ❤️🎹","Mai dire mai, Eva! Lo zio ci crede 🌟"]},
 {emoji:"🎄🎁",q:"Per Natale cosa avresti gradito?",opts:["🎁 Un regalo qualunque","💶 Vanno bene dei soldini","😇 Va bene anche niente"],msg:["Un regalo qualunque... ma questo &egrave; speciale! 🎁","Soldini in arrivo... 💶","Che cuore grande! Ma lo zio vuole comunque darti qualcosa ❤️"]}
 ];
 let step=0;
