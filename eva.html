@@ -101,7 +101,7 @@ Tracce di passato, presente, futuro. Lo vedrai fiorire...<br><br>
 <p style="font-size:13px;color:#888">Tocca la scatola per aprirla</p>
 <div class="premio" id="premioBox">
 <span>HAI VINTO LA MISTERY BOX</span>
-<b>100€</b>
+<b>50€</b>
 <span>Un mattoncino per i tuoi sogni 🧱✨<br>Lo zio Massimo te lo dar&agrave; a Natale!</span>
 </div>
 <div id="afterBox" class="hidden">
@@ -112,7 +112,7 @@ Tracce di passato, presente, futuro. Lo vedrai fiorire...<br><br>
 
 </div>
 <script>
-document.getElementById('waLink').href='https://wa.me/39XXXXXXXXXX?text='+encodeURIComponent('Zio Massimo! Ho aperto la Mystery Box! Ho letto il foglietto, prometto! E ho vinto 100€ 🎁🎄 Grazie! Ti voglio tantissimo bene! - Eva Gaia');
+document.getElementById('waLink').href='https://wa.me/39XXXXXXXXXX?text='+encodeURIComponent('Zio Massimo! Ho aperto la Mystery Box! Ho letto il foglietto, prometto! E ho vinto 50€ 🎁🎄 Grazie! Ti voglio tantissimo bene! - Eva Gaia');
 let audioCtx=null,musicOn=false,musicTimer=null;
 function note(f,d,delay,type='sine'){const t=audioCtx.currentTime+delay;const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.01,t+d);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+d);}
 function playJingle(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();const mel=[659,659,659,659,659,659,659,784,523,587,659,659,659,659,659,659,659,659,784,523,587,659];mel.forEach((f,i)=>note(f,0.22,i*0.22,'triangle'));}
@@ -131,7 +131,7 @@ function mostra(){document.getElementById('bar').style.width=((step+1)/domande.l
 function showPausa(){playPop();document.getElementById('fogliettoStep').classList.add('hidden');document.getElementById('pausaStep').classList.remove('hidden');}
 function showPromessa(){playPop();document.getElementById('pausaStep').classList.add('hidden');document.getElementById('promessaStep').classList.remove('hidden');}
 function showFinal(){playTaDaa();document.getElementById('promessaStep').classList.add('hidden');document.getElementById('result').classList.remove('hidden');}
-function openBox(){const b=document.getElementById('box');b.textContent='🎁✨';b.style.animation='none';document.getElementById('premioBox').style.display='block';document.getElementById('afterBox').classList.remove('hidden');playTaDaa();for(let k=0;k<45;k++){const e=document.createElement('div');e.textContent=['🎉','⭐','❄️','🎄','💰','💖','🌸'][k%7];e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-20px';e.style.fontSize='24px';e.style.zIndex=999;document.body.appendChild(e);let y=-20;const f=setInterval(()=>{y+=5;e.style.top=y+'px';if(y>window.innerHeight){clearInterval(f);e.remove();}},28);}}
+function openBox(){const b=document.getElementById('box');b.textContent='🎁✨';b.style.animation='none';document.getElementById('premioBox').style.display='block';document.getElementById('afterBox').cl50ist.remove('hidden');playTaDaa();for(let k=0;k<45;k++){const e=document.createElement('div');e.textContent=['🎉','⭐','❄️','🎄','💰','💖','🌸'][k%7];e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-20px';e.style.fontSize='24px';e.style.zIndex=999;document.body.appendChild(e);let y=-20;const f=setInterval(()=>{y+=5;e.style.top=y+'px';if(y>window.innerHeight){clearInterval(f);e.remove();}},28);}}
 </script>
 </body>
 </html>
